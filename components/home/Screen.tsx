@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "./home.module.css";
 
 const requests = [
@@ -17,6 +17,15 @@ export default function Screen() {
   const [step, setStep] = useState(4); // agents finished
   const [approved, setApproved] = useState(false);
   const r = requests[i];
+  const root = useRef<HTMLDivElement>(null);
+
+  // Runs the first example once, when the screen comes into view.
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setStep(0); } }, { threshold: 0.5 });
+    io.observe(root.current!);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (step >= 4) return;
@@ -31,11 +40,11 @@ export default function Screen() {
   };
 
   return (
-    <div className={s.screen} role="group" aria-label="Example screen with sample data">
+    <div ref={root} className={s.screen} data-stage data-busy={step < 4} data-still role="group" aria-label="Example screen with sample data">
       <div className={s.tabs} role="group" aria-label="Example requests">
         {requests.map((x, n) => <button key={x.tab} type="button" aria-pressed={n === i} onClick={() => pick(n)}>{x.tab}</button>)}
       </div>
-      <p className={s.bubble}>{r.ask}</p>
+      <p className={s.bubble} key={i}>{r.ask}</p>
       <ul className={s.agents}>
         {agents.map((name, n) => {
           const state = n < step ? "done" : n === step ? "working" : "waiting";

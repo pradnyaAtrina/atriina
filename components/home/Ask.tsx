@@ -19,7 +19,7 @@ export default function Ask() {
   const [linked, setLinked] = useState(true);
   const p = people[i];
   return (
-    <div>
+    <div data-still>
       <div className={s.bar}>
         <div className={s.tabs} role="group" aria-label="Who is asking">
           {people.map((x, n) => <button key={x.who} type="button" aria-pressed={n === i} onClick={() => setI(n)}>{x.who}</button>)}
@@ -28,7 +28,7 @@ export default function Ask() {
           <span>Shared context</span><i />
         </button>
       </div>
-      <div className={s.ask} data-linked={linked}>
+      <div className={s.ask} data-stage data-linked={linked}>
         <p className={s.question}>{p.ask}</p>
         <ul className={s.records}>
           {p.records.map(([name, from, problem]) => <li key={name}><b>{name}</b><span>{linked ? from : problem}</span></li>)}
@@ -38,8 +38,8 @@ export default function Ask() {
         </svg>
         <div className={s.answer} aria-live="polite">
           {linked
-            ? <><p>One answer, with its sources</p><p className={s.big}>{p.answer}</p></>
-            : <><p>Today, they have to</p><ol>{p.chores.map((c) => <li key={c}>{c}</li>)}</ol><p>Then they guess, or ask you.</p></>}
+            ? <div key={i}><p>One answer, with its sources</p><p className={s.big}>{p.answer}</p></div>
+            : <div key={-1 - i}><p>Today, they have to</p><ol>{p.chores.map((c) => <li key={c}>{c}</li>)}</ol><p>Then they guess, or ask you.</p></div>}
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Mark from "./Mark";
 import s from "./home.module.css";
 
 const departments = [
@@ -22,17 +21,17 @@ export default function Field() {
   const [name, id, today, after] = departments[picked];
   return (
     <div className={s.field}>
-      <div className={s.marks} role="group" aria-label="Choose a department">
+      <div className={s.marks} data-stage data-picked={picked} role="group" aria-label="Choose a department">
         {departments.map(([label], i) => (
-          <button key={label} type="button" aria-pressed={i === picked} onClick={() => setPicked(i)} style={{ "--i": i } as React.CSSProperties}>
-            <Mark />
+          <button key={label} type="button" aria-pressed={i === picked} onClick={() => setPicked(i)}>
+            <i data-slot />
             <span>{label}</span>
           </button>
         ))}
       </div>
-      <div className={s.swap} aria-live="polite">
-        <p><b>{name} today</b>{today}</p>
-        <p><b>With an agent factory</b>{after}</p>
+      <div className={s.swap} aria-live="polite" data-still>
+        <p key={id}><b>{name} today</b>{today}</p>
+        <p key={id + 2}><b>With an agent factory</b>{after}</p>
         <a href={`/departments#${id}`}>See how<span className={s.sr}> {name} works</span></a>
       </div>
     </div>

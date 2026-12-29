@@ -1,3 +1,23 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../components";
+
+/* Motion shared by every page. All of it is off when the visitor asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Moving between pages: the next page opens from the logo. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-leave .6s ease both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: page-enter .6s cubic-bezier(.6, 0, .2, 1) both; mix-blend-mode: normal; }
+  @keyframes page-leave { to { scale: .96; } }
+  @keyframes page-enter { from { clip-path: circle(0 at 60px 34px); } to { clip-path: circle(150vmax at 60px 34px); } }
+
+  /* A line at the top shows how far down the page you are. */
+  @supports (animation-timeline: scroll()) {
+    body::before { content: ""; position: fixed; z-index: 25; top: 0; left: 0; right: 0; height: 5px; border-radius: 0 3px 3px 0; background: #35c3ea; transform-origin: left; animation: read-on linear both; animation-timeline: scroll(root); }
+    @keyframes read-on { from { scale: 0 1; } }
+  }
+  header img { transition: translate .35s cubic-bezier(.2, 1.6, .4, 1); }
+  header a:hover img { translate: 0 -5px; }
+  main a[style*="border-radius"], main button { transition: translate .3s cubic-bezier(.2, 1.6, .4, 1), background-color .2s; }
+  main a[style*="border-radius"]:hover, main button:hover { translate: 0 -4px; }
+}

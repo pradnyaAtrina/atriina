@@ -12,10 +12,12 @@ export default function Factory() {
   const [i, setI] = useState(0);
   const j = jobs[i];
   return (
-    <div>
+    <div data-still>
       <div className={s.tabs} role="group" aria-label="Kind of job">
         {jobs.map((x, n) => <button key={x.tab} type="button" aria-pressed={n === i} onClick={() => setI(n)}>{x.tab}</button>)}
       </div>
+      <div className={s.lineWrap}>
+      <div className={s.track} data-stage aria-hidden="true" />
       <ol className={s.line} key={i}>
         <li><h3>Goal</h3><p>{j.goal}</p></li>
         <li><h3>AI agents work</h3><p>Research, draft, check</p></li>
@@ -23,6 +25,7 @@ export default function Factory() {
         <li data-person><h3>A person approves</h3><p>{j.who}</p></li>
         <li><h3>Result</h3><p>{j.out}</p><small>{j.to}</small></li>
       </ol>
+      </div>
       <p className={s.lesson}><b>Lesson saved for next time:</b> {j.lesson}</p>
     </div>
   );
